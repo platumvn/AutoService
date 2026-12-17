@@ -39,7 +39,10 @@ public class Main {
         }
 
         System.out.println("\nСтоимость второй заявки: " + service.getAllRequests().get(1).calculateCostKopecks() + " коп.");
-        System.out.println("Заявок в работе на сегодня: " + service.getRequestsInProgress(today).size());
+        List<RepairRequest> requestsInProgress = service.getRequestsInProgress(today);
+
+        System.out.println("\nЗаявки в работе на сегодня (" + requestsInProgress.size() + "):");
+        requestsInProgress.forEach(System.out::println);
         String searchVin = service.getAllCars().get(9).getVin();
         System.out.println("Поиск автомобиля по VIN " + searchVin + ": " + service.findCarByVin(searchVin).orElse(null));
         System.out.println("Демонстрация завершена.");
